@@ -15,7 +15,7 @@
     #000 calc(var(--face) - min(9vw,104px)),
     #000 calc(var(--face) + 440px),transparent calc(var(--face) + 682px));
 }
-.intro .container{display:flex;align-items:center;min-height:clamp(325px,24vw,390px);padding-block:38px}
+.intro .container{display:flex;align-items:center;min-height:clamp(325px,24vw,390px);padding-block:25px 16px}
 .intro .bio{
   width:min(59%,620px);color:#f4f7fb;--heading:white;--accent:#7dd7f4;--ink:#f4f7fb;--muted:#ccdae6;
   text-shadow:0 1px 4px #0004;line-height:1.58
@@ -26,37 +26,46 @@
 #about .intro .inline-cv{color:var(--accent)}
 .intro .subtitle a{white-space:nowrap}
 .intro .filetype{font-size:10px}
-#about .profile{padding-top:32px;row-gap:26px;grid-template-columns:minmax(0,1fr) min(27%,264px);column-gap:4%}
-#about #news{margin:0;padding:0;border:0;grid-column:1;grid-row:1;min-width:0}
+/* One compact line of contact options inside the cover. */
+.intro .contact-links{margin-top:9px}
+.intro .social{justify-content:flex-start;gap:14px;flex-wrap:wrap}
+.intro .social a{min-width:36px;min-height:38px;font-size:24px;line-height:1;color:var(--ink)}
+.intro .social a:first-child{gap:9px}
+.intro .social a span{font-size:15px;font-weight:400;line-height:1.35}
+.intro .social a.cv-icon{font-size:21px;letter-spacing:-1px;padding-right:0}
+.intro .social a:hover,.intro .social a:focus-visible{color:var(--accent);text-decoration:none}
+.intro .social a:hover span{text-decoration:underline;text-underline-offset:3px}
+#about .updates{padding-top:32px}
+#about #news{margin:0;padding:0;border:0}
 #about #news h2{margin-bottom:12px}
 #about #news dd{text-wrap:pretty}
-#about .contact-links{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:7px}
-.contact-links .email{margin:0}
-.contact-links .social{gap:15px}
-.contact-links .social a{min-width:36px;min-height:40px}
-.contact-links .social a:hover,.contact-links .social a:focus-visible{color:var(--accent);text-decoration:none}
 @media(max-width:1150px){
   .intro .bio{width:57%}
 }
 @media(max-width:950px){
-  .intro .container{padding-block:30px}
+  .intro .container{padding-block:24px 15px}
   .intro h1{font-size:39px}
   .intro .bio{width:55%}
-  #about .profile{grid-template-columns:minmax(0,1fr) 205px}
-}
-@media(max-width:800px){
-  #about .profile{display:flex;flex-direction:column;align-items:stretch;padding-top:26px}
-  #about .contact-links{border-top:1px solid var(--line);padding-top:22px;gap:7px}
 }
 @media(max-width:720px){
   .intro{--picture:clamp(187px,48vw,274px)}
   .intro::before{inset:0 0 auto;height:var(--picture);background-size:max(150vw,580px) auto;background-position:calc(41.667% + 15vw) center;mask-image:linear-gradient(180deg,#000 0%,#000 54%,#000d 67%,transparent 100%)}
-  .intro .container{padding-block:calc(var(--picture) - 4px) 26px;min-height:0}
+  .intro .container{padding-block:calc(var(--picture) - 4px) 15px;min-height:0}
   .intro .bio{width:100%}
   .intro h1{font-size:34px}
   #about .intro .subtitle{margin:6px 0 15px;font-size:15px}
   #about #news h2{font-size:27px}
-  #about .profile{padding-top:23px}
+  .intro .contact-links{margin-top:8px}
+  .intro .social{gap:10px}
+  .intro .social a{min-height:44px;min-width:40px}
+  .intro .social a span{font-size:14px}
+  #about .updates{padding-top:23px}
+}
+@media(max-width:360px){
+  .intro .social{gap:6px}
+  .intro .social a{min-width:34px}
+  .intro .social a:first-child{gap:6px}
+  .intro .social a span{font-size:13px}
 }
 @media print{
   .intro{background:none}
