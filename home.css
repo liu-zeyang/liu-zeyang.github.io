@@ -74,3 +74,16 @@
   .intro .bio{width:100%;color:#000;text-shadow:none}
   #about .intro h1,#about .intro .subtitle,#about .intro a{color:black}
 }
+
+/* A shared date labels the entries for that month. */
+#news .timeline>div{row-gap:10px;padding-block:10px}
+#news dd{grid-column:2;display:grid;grid-template-columns:1.15em minmax(0,1fr);column-gap:.55em;align-items:baseline}
+#news .news-icon{font-size:.92em;text-align:center}
+#news .news-rank{white-space:nowrap;font-variant-numeric:tabular-nums}
+#news dd:target{background:var(--tint);box-shadow:0 0 0 4px var(--tint);border-radius:2px}
+#news time{font-weight:400}
+@media(max-width:800px){
+  #news dt{margin-bottom:6px}
+  #news dd+dd{margin-top:9px}
+  #news dd{column-gap:.48em}
+}
