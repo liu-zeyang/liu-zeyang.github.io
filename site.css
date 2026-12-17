@@ -289,3 +289,21 @@ a,li,p,dd{overflow-wrap:break-word}
   #news .timeline>div{display:block}
   #news dt{margin-bottom:2px}
 }
+
+/* Personal interests */
+#fun .entry{display:flex;align-items:center;gap:24px;padding-block:27px;margin:0}
+#fun .entry:first-of-type{margin-top:22px}
+#fun .entry+.entry{border-top:1px solid var(--line)}
+#fun .entry svg{flex:0 0 auto;filter:drop-shadow(1.3px 0 0 white) drop-shadow(-1.3px 0 0 white) drop-shadow(0 1.3px 0 white) drop-shadow(0 -1.3px 0 white) drop-shadow(0 2px 2px #0002)}
+#fun .entry h2{margin-bottom:7px}
+#fun .entry p{text-wrap:pretty}
+@media(max-width:640px){
+  #fun .entry{align-items:flex-start;gap:16px;padding-block:23px}
+  #fun .entry:first-of-type{margin-top:12px}
+  #fun .entry svg{width:38px;height:38px;margin-top:4px}
+}
+
+#cv .cv-focus{margin-top:0;text-wrap:pretty}
+#cv .subtitle{margin-bottom:14px}
+#cv .cv-grades{font-variant-numeric:tabular-nums}
+#cv .timeline dd{min-width:0;overflow-wrap:break-word}
