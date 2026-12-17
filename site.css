@@ -278,3 +278,14 @@ a,li,p,dd{overflow-wrap:break-word}
   .navbar{gap:3px}
   .tools{gap:3px}
 }
+
+/* Keep news aligned with the short introduction beside the portrait. */
+#about #news{margin-top:24px;padding-top:19px}
+#about #news h2{font-size:29px;font-weight:300;letter-spacing:-.02em;margin-bottom:8px}
+#news .timeline>div{grid-template-columns:84px minmax(0,1fr);padding-block:8px}
+#news:lang(zh-CN) .timeline>div{grid-template-columns:111px minmax(0,1fr)}
+#news dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:800px){
+  #news .timeline>div{display:block}
+  #news dt{margin-bottom:2px}
+}
