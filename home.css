@@ -1,10 +1,19 @@
 /* Home page only. The image stays between the header and the news divider. */
 #about.container{width:100%;padding-top:0}
 .intro{position:relative;isolation:isolate;overflow:hidden;background:#141e2b;border-bottom:1px solid var(--line)}
+/* The face is 41.67% of the way across the photo. Position it independently
+   of the text height so both languages show the same composition. */
 .intro::before{
-  content:"";position:absolute;z-index:-1;inset:0 0 0 calc(50% - 160px);
-  background:url("lake-at-night.webp") left 42% / cover no-repeat;
-  mask-image:linear-gradient(90deg,transparent,#0001 96px,#0003 245px,#0009 310px,#000e 365px,#000 407px);
+  --face:min(80vw,59vw + 260px,50vw + 456px);
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:url("lake-at-night.webp") no-repeat;
+  background-size:auto 100%;
+  background-position:calc(41.667% + var(--face) - 41.667vw) center;
+  mask-image:linear-gradient(90deg,
+    transparent max(40vw,var(--face) - 407px),
+    #0003 max(min(58vw,50vw + 85px),var(--face) - 312px),
+    #000 calc(var(--face) - min(9vw,104px)),
+    #000 calc(var(--face) + 440px),transparent calc(var(--face) + 682px));
 }
 .intro .container{display:flex;align-items:center;min-height:clamp(325px,24vw,390px);padding-block:38px}
 .intro .bio{
@@ -17,48 +26,37 @@
 #about .intro .inline-cv{color:var(--accent)}
 .intro .subtitle a{white-space:nowrap}
 .intro .filetype{font-size:10px}
-#about .profile{padding-top:32px;row-gap:26px}
+#about .profile{padding-top:32px;row-gap:26px;grid-template-columns:minmax(0,1fr) min(27%,264px);column-gap:4%}
 #about #news{margin:0;padding:0;border:0;grid-column:1;grid-row:1;min-width:0}
 #about #news h2{margin-bottom:12px}
-#about .portrait{padding-top:5px}
-#about .portrait img{width:185px}
-
-@media(min-width:2100px){
-  .intro::before{background-position:left 36%;background-size:auto 120%;right:auto;width:1440px;mask-image:linear-gradient(90deg,transparent,#0003 17%,#000 33%,#000 79%,transparent)}
-}
+#about #news dd{text-wrap:pretty}
+#about .contact-links{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:7px}
+.contact-links .email{margin:0}
+.contact-links .social{gap:15px}
+.contact-links .social a{min-width:36px;min-height:40px}
+.contact-links .social a:hover,.contact-links .social a:focus-visible{color:var(--accent);text-decoration:none}
 @media(max-width:1150px){
-  .intro::before{left:33%;background-position:11% center;mask-image:linear-gradient(90deg,transparent,#0001 15%,#0003 35%,#000b 46%,#000 53%)}
   .intro .bio{width:57%}
 }
 @media(max-width:950px){
-  .intro::before{left:33%;background-position:21% center;mask-image:linear-gradient(90deg,transparent,#0003 32%,#000b 45%,#000 55%)}
   .intro .container{padding-block:30px}
   .intro h1{font-size:39px}
   .intro .bio{width:55%}
-  #about .portrait img{width:163px}
+  #about .profile{grid-template-columns:minmax(0,1fr) 205px}
 }
 @media(max-width:800px){
-  .intro::before{background-position:25% center}
   #about .profile{display:flex;flex-direction:column;align-items:stretch;padding-top:26px}
-  #about .portrait{border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 20px;padding-top:24px}
-  #about .portrait img{grid-row:span 2;width:82px}
-  #about .portrait .email{margin:0;align-self:end;font-size:14px}
-  #about .portrait .social{align-self:start}
+  #about .contact-links{border-top:1px solid var(--line);padding-top:22px;gap:7px}
 }
 @media(max-width:720px){
   .intro{--picture:clamp(187px,48vw,274px)}
-  .intro::before{inset:0 0 auto;height:var(--picture);background-position:32% center;mask-image:linear-gradient(180deg,#000 0%,#000 54%,#000d 67%,transparent 100%)}
+  .intro::before{inset:0 0 auto;height:var(--picture);background-size:max(150vw,580px) auto;background-position:calc(41.667% + 15vw) center;mask-image:linear-gradient(180deg,#000 0%,#000 54%,#000d 67%,transparent 100%)}
   .intro .container{padding-block:calc(var(--picture) - 4px) 26px;min-height:0}
   .intro .bio{width:100%}
   .intro h1{font-size:34px}
   #about .intro .subtitle{margin:6px 0 15px;font-size:15px}
   #about #news h2{font-size:27px}
   #about .profile{padding-top:23px}
-}
-@media(max-width:360px){
-  #about .portrait{column-gap:12px}
-  #about .portrait img{width:68px}
-  #about .portrait .email{font-size:13px}
 }
 @media print{
   .intro{background:none}
