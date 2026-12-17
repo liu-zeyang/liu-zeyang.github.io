@@ -2,8 +2,8 @@
 
 [English homepage](https://liu-zeyang.github.io/) · [中文主页](https://liu-zeyang.github.io/zh.html)
 
-Bilingual academic website for Zeyang Liu, a computer science undergraduate at Tongji University.
+This is a bilingual academic website for Zeyang Liu, a computer science undergraduate at Tongji University. The home page opens in English with a dark theme. You can switch languages on every page. A manual light or dark theme preference is saved locally.
 
-The root opens in English on every visit. Each page links to the same section in the other language, including individual research projects. The two CVs are available as separate PDFs.
+The main navigation covers About, CV, Research, Teaching & Mentoring, Service, Awards, Media & Press, and Fun. The CV and homepage also link to the detailed experience page.
 
-This is a static site. Edit the HTML files directly and keep the section IDs in sync between the English and Chinese versions. The styles and interactions are in site.css and site.js. Roboto is distributed under the [SIL Open Font License](Roboto-LICENSE.txt).
+This site uses plain HTML, CSS, and JavaScript. Keep English and Chinese section identifiers aligned across the HTML files and update the search entries when adding new topics. The light weight of Roboto is distributed under [Apache 2.0](Roboto-Light-LICENSE.txt). Regular and bold Roboto use the [SIL Open Font License](Roboto-LICENSE.txt).

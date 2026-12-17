@@ -26,12 +26,12 @@
     const prompt = zh ? (dark ? '切换到浅色模式' : '切换到深色模式') : (dark ? 'Switch to light mode' : 'Switch to dark mode');
     theme.setAttribute('aria-label',prompt);
     theme.title = prompt;
-    one('meta[name="theme-color"]').content = dark ? '#19191b' : '#ffffff';
+    one('meta[name="theme-color"]').content = dark ? '#1c1c1d' : '#ffffff';
   }
   setTheme();
   theme.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('zl-mode',root.dataset.theme); } catch(e) {}
+    try { localStorage.setItem('zl-theme-v2',root.dataset.theme); } catch(e) {}
     setTheme();
   });
   function navState(open) {
@@ -116,6 +116,10 @@
   }
   function navigate() {
     const target = document.getElementById(location.hash.slice(1));
+    if (root.dataset.page === 'service' && location.hash === '#awards') {
+      window.location.replace(zh ? 'awards-zh.html' : 'awards.html');
+      return;
+    }
     language.setAttribute('href', localPath(languagePath) + (target ? '#' + target.id : ''));
     if (target?.matches('.project')) {
       if (filter && filter.value) { filter.value = ''; filterList(); }
@@ -142,7 +146,10 @@
   });
   window.addEventListener('hashchange',navigate);
   window.addEventListener('scroll',progress,{passive:true});
-  window.addEventListener('resize',progress);
+  window.addEventListener('resize', () => {
+    progress();
+    if (getComputedStyle(menu).display === 'none') navState(false);
+  });
   window.addEventListener('load',progress);
   navigate();
 })();
