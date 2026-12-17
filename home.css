@@ -111,13 +111,23 @@
 #news .news-copy{min-width:0;text-wrap:pretty;line-height:1.58}
 #news .news-copy:lang(zh-CN){line-height:1.8}
 #news #iclr .news-copy{font-size:1.08em}
-#news #iclr strong a{color:#a74c05;font-weight:700}
-[data-theme=dark] #news #iclr strong a{color:#ffcf65}
+#news #iclr .venue{color:#a74c05}
+[data-theme=dark] #news #iclr .venue{color:#ffcf65}
+#news #nandi-internship .news-icon{align-self:start}
+#news #nandi-internship .news-copy{padding-top:3px}
+#news .fellowships{display:flex;gap:12px;align-items:baseline;margin-top:8px;color:var(--muted);font-size:.875em;line-height:1.55}
+#news .fellowships>span:first-child{white-space:nowrap;font-weight:400}
+#news .fellowships>span+span{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+@media(max-width:950px){
+  #news .fellowships{display:block;padding-inline-start:11px;border-inline-start:2px solid var(--line)}
+  #news .fellowships>span{display:block}
+  #news .fellowships>span+span{border:0;padding:0;margin-top:2px}
+}
 #news .timeline>.with-photo{padding-inline-end:calc(var(--photo-width) + 27px);min-height:calc(var(--photo-height) + 44px);padding-block:18px}
 .news-photo{position:absolute;top:50%;right:4px;display:block;width:var(--photo-width);height:var(--photo-height);padding:4px;background:#fffdfa;border-radius:6px;box-shadow:0 2px 5px #0003,0 8px 17px #0002;transform:translateY(-50%) rotate(2.5deg);cursor:zoom-in;transition:transform .18s ease}
-#hsmm .news-photo{transform:translateY(-50%) rotate(-2deg)}
+#nandi-internship .news-photo{transform:translateY(-50%) rotate(-2deg)}
 .news-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:3px}
-#hsmm .news-photo img{object-position:50% 31%}
+#nandi-internship .news-photo img{object-position:50% 31%}
 .news-photo .zoom-in{position:absolute;width:23px;height:23px;right:8px;bottom:8px;padding:4px;color:white;background:#101829bd;border-radius:50%;pointer-events:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   #news dd .news-photo:hover{transform:translateY(-50%) rotate(0) scale(1.05)}
@@ -143,8 +153,8 @@ html.show-photo{overflow:hidden}
 @media(max-width:620px){
   #news{--photo-width:170px;--photo-height:113px;--sticker:30px}
   #news .timeline>.with-photo{padding-inline-end:0}
-  #news dd .news-photo,#hsmm .news-photo{position:relative;top:auto;right:auto;grid-column:2;justify-self:start;margin:11px 0 5px;transform:rotate(-1.5deg)}
-  #news #hsmm .news-photo{transform:rotate(1.5deg)}
+  #news dd .news-photo,#nandi-internship .news-photo{position:relative;top:auto;right:auto;grid-column:2;justify-self:start;margin:11px 0 5px;transform:rotate(-1.5deg)}
+  #news #nandi-internship .news-photo{transform:rotate(1.5deg)}
   #news dd .news-photo:hover{transform:rotate(0)}
   #photo-viewer div{padding:11px 12px;font-size:13px}
 }

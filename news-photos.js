@@ -1,9 +1,14 @@
 (() => {
-  const links = [...document.querySelectorAll('#news .news-photo')];
-  if (!links.length || !window.HTMLDialogElement) return;
+  const previews = document.querySelectorAll('#news .news-photo');
+  if (!previews.length) return;
   const zh = document.documentElement.lang.startsWith('zh');
   const dialog = document.createElement('dialog');
-  if (!dialog.showModal) return;
+  if (!dialog.showModal) {
+    for (const preview of previews) {
+      preview.addEventListener('click', () => window.open(preview.querySelector('img').src, '_blank', 'noopener'));
+    }
+    return;
+  }
   const picture = document.createElement('img');
   const label = document.createElement('div');
   const caption = document.createElement('span');
@@ -22,16 +27,14 @@
   label.append(caption,original);
   dialog.append(picture, label, close);
   document.body.append(dialog);
-  for (const link of links) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      const thumb = link.querySelector('img');
-      picture.src = link.href;
+  for (const preview of previews) {
+    preview.setAttribute('aria-haspopup', 'dialog');
+    preview.addEventListener('click', () => {
+      const thumb = preview.querySelector('img');
+      picture.src = thumb.src;
       picture.width = Number(thumb.getAttribute('width'));
       picture.height = Number(thumb.getAttribute('height'));
-      original.href = link.href;
+      original.href = thumb.src;
       caption.textContent = thumb.alt;
       dialog.showModal();
       document.documentElement.classList.add('show-photo');
