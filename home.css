@@ -1,22 +1,43 @@
 /* Home page only. The image stays between the header and the news divider. */
 #about.container{width:100%;padding-top:0}
 .intro{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
-/* Anchor the circle on the face in the original photo. A fainter,
-   wider mask preserves the shoreline while all edges fade to the page. */
+/* Use the same paper color as the rest of the page. Anchor the unmodified
+   photo at the face (41.67% across), then blend from its actual left edge.
+   Keep the photo faint behind the text, even when the English copy wraps. */
 .intro::before{
-  --face:min(79vw,59vw + 260px,50vw + 446px);
-  --portrait:radial-gradient(circle closest-side at 41.667% 50%,
-    #000 36%,#000f 46%,#000d 61%,#0006 81%,#0001 95%,transparent 100%);
-  --lake:radial-gradient(ellipse 34% 50% at 41.667% 50%,
-    #000d 24%,#000a 43%,#0005 64%,#0001 85%,transparent 100%);
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  top:0;left:var(--face);transform:translateX(-41.667%);
-  height:100%;aspect-ratio:1758/570;
+  --face:min(80vw,59vw + 260px,50vw + 456px);
+  --copy-end:min(58vw,50vw + 85px);
+  --copy-stop:clamp(14%,41.667% + var(--copy-end) - var(--face),29%);
+  content:"";position:absolute;z-index:-1;
   background:url("lake-at-night.webp") center/cover no-repeat;
-  -webkit-mask-image:var(--portrait),var(--lake);
-  mask-image:var(--portrait),var(--lake);
 }
-.intro .container{display:flex;align-items:center;min-height:clamp(360px,27vw,420px);padding-block:25px 16px}
+@media(min-width:720.01px){
+ .intro::before{
+  left:var(--face);top:50%;transform:translate(-41.667%,-50%);
+  aspect-ratio:1758/570;height:max(100%,clamp(362px,29vw,450px));
+  mask-image:linear-gradient(90deg,
+    transparent 0%,#0000000c calc(var(--copy-stop)*.43),
+    #00000038 var(--copy-stop),#00000099 calc(var(--copy-stop)*.5 + 17.75%),
+    #000000ee calc(var(--copy-stop)*.18 + 29.11%),#000 35.5%,
+    #000 84%,transparent 100%);
+ }
+ /* The photo can extend beyond the visible banner. Fade at its visible edges
+    behind the text and use the page's own background in either theme. */
+ .intro::after{
+   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   background:linear-gradient(to bottom,var(--paper),transparent 10%,transparent 87%,var(--paper));
+ }
+ @supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
+   .intro::after{
+     --edges:linear-gradient(to bottom,
+       #000 0%,#000e 2.2%,#0008 4.9%,#0002 7.8%,transparent 10%,
+       transparent 87%,#0002 89.9%,#0008 93.7%,#000e 97.1%,#000 100%);
+     background:var(--paper);
+     -webkit-mask-image:var(--edges);mask-image:var(--edges);
+   }
+ }
+}
+.intro .container{display:flex;align-items:center;min-height:clamp(325px,24vw,390px);padding-block:25px 16px}
 .intro .bio{width:min(59%,620px);line-height:1.58}
 [data-theme=dark] .intro .bio{--accent:#7dd7f4;--heading:#fff;text-shadow:0 1px 3px #0004}
 [data-theme=light] .intro .bio{--accent:#98078d}
@@ -48,16 +69,20 @@
   .intro .bio:lang(en){width:57%}
 }
 @media(max-width:950px){
-  .intro::before{--lake:radial-gradient(ellipse 24% 50% at 41.667% 50%,#000a 25%,#0004 62%,transparent 100%)}
+  .intro::before{--copy-end:55vw}
   .intro .container{padding-block:24px 15px}
   .intro h1{font-size:39px}
   .intro .bio{width:55%}
 }
 @media(max-width:720px){
-  .intro{--picture:clamp(215px,58vw,302px)}
+  .intro{--picture:clamp(187px,48vw,274px)}
   .intro::before{
-    --face:53%;height:var(--picture);
-    --lake:radial-gradient(ellipse 29% 50% at 41.667% 50%,#000c 25%,#0008 48%,#0002 75%,transparent 100%);
+    inset:0 0 auto;height:var(--picture);background-size:max(150vw,580px) auto;
+    background-position:calc(41.667% + 15vw) center;
+    --edges:linear-gradient(180deg,
+      transparent 0%,#0002 2%,#0008 4.6%,#000e 7%,#000 9%,
+      #000 42%,#000e 56%,#0008 74%,#0002 91%,transparent 100%);
+    -webkit-mask-image:var(--edges);mask-image:var(--edges);
   }
   .intro .container{padding-block:calc(var(--picture) - 4px) 15px;min-height:0}
   .intro .bio{width:100%}
@@ -78,7 +103,7 @@
 }
 @media print{
   .intro{background:none}
-  .intro::before{display:none}
+  .intro::before,.intro::after{display:none}
   .intro .container{padding-block:0 10px;min-height:0}
   .intro .bio{width:100%;color:#000;text-shadow:none}
   #about .intro h1,#about .intro .subtitle,#about .intro a{color:black}
