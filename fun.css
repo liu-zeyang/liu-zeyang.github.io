@@ -5,35 +5,49 @@
   gap:0 24px;align-items:center;padding-block:22px;padding-right:4px
 }
 #fun .life-photos{--thumb:108px;display:flex;align-items:center;gap:16px;justify-self:end}
-#fun .news-photo{
+:is(#fun,#bird-conservation) .news-photo{
   position:relative;display:block;width:calc(var(--thumb)*.78);height:var(--thumb);
   padding:4px;background:#fffdfa;border-radius:6px;
   box-shadow:0 2px 5px #0003,0 8px 17px #0002;
   transform:rotate(-2.5deg);cursor:zoom-in;transition:transform .18s ease
 }
-#fun .news-photo[data-landscape]{width:calc(var(--thumb)*1.5);transform:rotate(2.5deg)}
-#fun .news-photo img{
+:is(#fun,#bird-conservation) .news-photo[data-landscape]{width:calc(var(--thumb)*1.5);transform:rotate(2.5deg)}
+:is(#fun,#bird-conservation) .news-photo img{
   display:block;width:100%;height:100%;object-fit:cover;
   object-position:55% 50%;border-radius:3px
 }
-#fun .news-photo .zoom-in{
+:is(#fun,#bird-conservation) .news-photo .zoom-in{
   position:absolute;right:8px;bottom:8px;width:23px;height:23px;
   padding:4px;margin:0;filter:none;color:white;background:#101829bd;
   border-radius:50%;pointer-events:none
 }
+#bird-conservation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:28px;padding-right:4px}
+#bird-conservation h2{margin-bottom:4px}
+#bird-conservation .news-photo{--thumb:112px;grid-column:2;grid-row:1/3;align-self:center}
+:is(#fun,#bird-conservation) .news-photo[data-landscape]:not([href="dragon-boating.jpg"]){width:calc(var(--thumb)*1.33)}
+#sports .news-photo:nth-child(3){transform:rotate(-2deg)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  #fun .news-photo:hover,#fun .news-photo:focus-visible{transform:rotate(0) scale(1.05)}
+  :is(#fun,#bird-conservation) .news-photo:hover,:is(#fun,#bird-conservation) .news-photo:focus-visible{transform:rotate(0) scale(1.05)}
 }
 @media(max-width:1000px){
   #fun .life-photos{--thumb:90px;gap:12px}
 }
+@media(min-width:641px) and (max-width:810px){
+  #fun .life-photos{--thumb:78px;gap:10px}
+  #fun :is(#sports,#leisure){column-gap:15px}
+}
 @media(max-width:640px){
+  #bird-conservation{display:block;padding-right:0}
+  #bird-conservation h2{margin-bottom:12px}
+  #bird-conservation .news-photo{--thumb:101px;margin:16px 0 5px 22px}
   #fun .life-lead{font-size:16px;margin-top:10px}
   #fun :is(#sports,#leisure){grid-template-columns:38px minmax(0,1fr);align-items:start;gap:14px 16px;padding:23px 0 25px}
-  #fun .life-photos{--thumb:clamp(82px,24vw,104px);grid-column:2;justify-self:start;max-width:100%}
+  #fun .life-photos{--thumb:clamp(58px,calc(27vw - 18px),104px);grid-column:1 / -1;gap:10px;justify-self:start;max-width:100%}
+  #fun #leisure .life-photos{--thumb:clamp(82px,24vw,104px)}
+  :is(#fun,#bird-conservation) .news-photo .zoom-in{width:20px;height:20px;right:6px;bottom:6px}
 }
-@media(prefers-reduced-motion:reduce){#fun .news-photo{transition:none}}
-@media print{#fun .news-photo .zoom-in{display:none}}
+@media(prefers-reduced-motion:reduce){:is(#fun,#bird-conservation) .news-photo{transition:none}}
+@media print{:is(#fun,#bird-conservation) .news-photo .zoom-in{display:none}}
 
 /* The whole image is visible when the viewer is open, with controls off the photo. */
 html:has(#life-viewer[open]){overflow:hidden}
@@ -59,3 +73,5 @@ html:has(#life-viewer[open]){overflow:hidden}
   #life-viewer[open]{gap:4px;grid-template-rows:44px minmax(0,1fr) 48px}
   #life-viewer .life-controls{font-size:13px}
 }
+
+#life-viewer .life-controls a:only-child{grid-column:1 / -1}

@@ -186,3 +186,23 @@ html.show-photo{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.news-photo{transition:none}}
 @media print{.news-photo .zoom-in{display:none}#photo-viewer{display:none}}
+
+/* Keep the four marks independent of the collapsible navigation. */
+html[data-page=about] .navbar .brand{display:none}
+.university-marks{--size:38px;display:flex;align-items:center;gap:16px;flex:none}
+.university-marks span{width:var(--size);height:var(--size);display:block;overflow:hidden;position:relative}
+.university-marks img{display:block;max-width:none;width:100%;height:auto}
+.university-marks :is(.tongji,.fudan){background:#fff;border-radius:50%;padding:1px}
+.university-marks .nus{width:calc(var(--size)*.79)}
+/* The shield occupies x 57–298, y 153–459 in the full 800×567 NUS logo. */
+.university-marks .nus img{width:331%;position:absolute;left:-23.5%;top:-50%}
+.university-marks .brunel{border-radius:50%}
+.university-marks .brunel img{width:119%;position:absolute;left:-9.5%;top:-6.5%}
+@media(max-width:460px){
+  .university-marks{--size:clamp(22px,calc((100vw - 236px)/4),34px);gap:clamp(4px,calc(6vw - 15px),10px)}
+}
+@media(max-width:365px){
+  html[data-page=about] .tools{gap:2px}
+  html[data-page=about] .tools button{min-width:29px}
+  html[data-page=about] .tools #language{font-size:14px}
+}

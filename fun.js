@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const photos = [...document.querySelectorAll('#fun .news-photo')];
+  const photos = [...document.querySelectorAll('#fun .news-photo, #bird-conservation .news-photo')];
   const viewer = document.createElement('dialog');
   if (!photos.length || !viewer.showModal) return;
   const zh = document.documentElement.lang.startsWith('zh');
@@ -24,7 +24,8 @@
     image.alt = photo.querySelector('img').alt;
     image.src = photo.href;
     original.href = photo.href;
-    original.textContent = (index + 1) + ' / ' + photos.length + '  ·  ' + photo.dataset.caption + ' ↗';
+    const counter = photos.length > 1 ? (index + 1) + ' / ' + photos.length + '  ·  ' : '';
+    original.textContent = counter + photo.dataset.caption + ' ↗';
     original.title = zh ? '查看原图' : 'Open full-size photo';
     original.setAttribute('aria-label', original.textContent + ' ' + original.title);
   }
@@ -33,12 +34,13 @@
   const prev = button(zh ? '上一张' : 'Previous photo', 'M15 5l-7 7 7 7', () => show(index - 1));
   const next = button(zh ? '下一张' : 'Next photo', 'M9 5l7 7-7 7', () => show(index + 1));
   viewer.id = 'life-viewer';
-  viewer.setAttribute('aria-label', zh ? '生活照片' : 'Photos');
+  viewer.setAttribute('aria-label', zh ? '查看照片' : 'Photos');
   controls.className = 'life-controls';
   original.setAttribute('aria-live','polite');
   original.target = '_blank';
   original.rel = 'noopener';
-  controls.append(prev, original, next);
+  if (photos.length > 1) controls.append(prev, original, next);
+  else controls.append(original);
   viewer.append(close, image, controls);
   document.body.append(viewer);
 
