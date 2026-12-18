@@ -1,25 +1,55 @@
 /* Home page only. The image stays between the header and the news divider. */
 #about.container{width:100%;padding-top:0}
 .intro{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
-/* Use the same paper color as the rest of the page. Anchor the unmodified
-   photo at the face (41.67% across), then blend from its actual left edge.
-   Keep the photo faint behind the text, even when the English copy wraps. */
+/* The small-screen cover uses the original photo above the text. */
+.intro .ridge{display:none}
 .intro::before{
-  --face:min(80vw,59vw + 260px,50vw + 456px);
-  --copy-end:min(58vw,50vw + 85px);
-  --copy-stop:clamp(14%,41.667% + var(--copy-end) - var(--face),29%);
   content:"";position:absolute;z-index:-1;
   background:url("lake-at-night.webp") center/cover no-repeat;
 }
-@media(min-width:720.01px){
+@media screen and (min-width:720.01px){
+ .intro{
+   --face:min(80vw,59vw + 260px,50vw + 456px);
+   --copy-end:min(58vw,50vw + 85px);
+ }
+ /* Anchor the person at the same point in the original 1758 × 570 frame. */
+ .intro .ridge{
+   display:block;position:absolute;z-index:-2;pointer-events:none;
+   left:var(--face);top:50%;transform:translate(-41.667%,-50%);
+   aspect-ratio:1758/570;height:max(100%,clamp(362px,29vw,450px));
+ }
+ /* Extend the left quarter of the landscape to the edge. Keep the horizon
+    at the same height and blend the images in the saddle before the bridge. */
+ .intro .ridge::before,.intro .ridge::after{
+   content:"";position:absolute;inset-block:0;
+   background:url("lake-at-night.webp") left top/100% 100% no-repeat;
+ }
+ .intro .ridge::before{
+   right:75%;width:calc(var(--face) - 16.667% + 1px);
+   background-size:400% 100%;filter:saturate(.63) blur(.65px);
+ }
+ .intro .ridge::after{
+   inset-inline:0;
+   --blend:linear-gradient(90deg,transparent 23.5%,#000 25%,#000 84%,transparent);
+   -webkit-mask-image:var(--blend);mask-image:var(--blend);
+ }
+ /* Dim the lights behind text a little more than the mountains and water.
+    The overlay clears before the face, independently of the line wrapping. */
  .intro::before{
-  left:var(--face);top:50%;transform:translate(-41.667%,-50%);
-  aspect-ratio:1758/570;height:max(100%,clamp(362px,29vw,450px));
-  mask-image:linear-gradient(90deg,
-    transparent 0%,#0000000c calc(var(--copy-stop)*.43),
-    #00000038 var(--copy-stop),#00000099 calc(var(--copy-stop)*.5 + 17.75%),
-    #000000ee calc(var(--copy-stop)*.18 + 29.11%),#000 35.5%,
-    #000 84%,transparent 100%);
+   inset:0;pointer-events:none;
+   background:var(--paper);
+   --fade:linear-gradient(90deg,
+     #000 calc(var(--copy-end) - min(8vw,120px)),
+     #000000f4 calc(var(--copy-end) - min(1vw,18px)),
+     #000000c9 calc(var(--copy-end) + min(4vw,60px)),
+     #00000018 calc(var(--face) - min(8vw,120px)),
+     transparent calc(var(--face) - min(4vw,64px)));
+   --shade:linear-gradient(180deg,#000a 29%,#000b 36%,#000000df 46%,#000000df 55%,#000000c7 79%);
+   -webkit-mask-image:var(--shade),var(--fade);-webkit-mask-composite:source-in;
+   mask-image:var(--shade),var(--fade);mask-composite:intersect;
+ }
+ [data-theme=light] .intro::before{
+   --shade:linear-gradient(180deg,#000000bc 30%,#000000da 49%,#000000ce 75%);
  }
  /* The photo can extend beyond the visible banner. Fade at its visible edges
     behind the text and use the page's own background in either theme. */
