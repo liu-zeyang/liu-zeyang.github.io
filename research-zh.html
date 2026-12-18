@@ -24,13 +24,19 @@
 <link rel="stylesheet" href="site.css?v=4">
 <style>
 #research .entry+.entry{margin-top:36px}
+#research #robotics>h2{
+  margin:0;padding:9px 14px;text-align:center;line-height:1.32;font-weight:500;
+  font-size:clamp(19px,2.2vw,24px);color:#123f70;background-color:#d9ebff;
+  border-radius:4px;text-wrap:balance
+}
+[data-theme=dark] #research #robotics>h2{color:#f2f8ff;background-color:#174577}
 #perception{
   display:grid;grid-template-columns:max(330px,35%) minmax(0,1fr);
   align-items:stretch;margin-top:20px;color:var(--ink)
 }
 #perception .paper-heading{padding-inline-end:18px}
 #perception .paper-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px clamp(18px,3vw,38px)}
-#perception .authorship{font-size:16px;line-height:1.3;color:var(--heading);white-space:nowrap}
+#perception .authorship{font-size:13.5px;line-height:1.3;font-weight:500;color:var(--heading);opacity:.72;white-space:nowrap}
 #perception .acceptance{font-size:14px;line-height:1.5;font-weight:700;letter-spacing:.025em;color:#8c1d18}
 [data-theme=dark] #perception .acceptance{color:#ff9d94}
 #perception h3{margin:8px 0 0;font-size:clamp(17px,1.7vw,19.5px);line-height:1.35;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
@@ -49,7 +55,8 @@
 @media(max-width:895px){
   #perception{grid-template-columns:35% minmax(0,1fr)}
   #perception .paper-meta{column-gap:14px}
-  #perception .authorship,#perception .acceptance{font-size:13px}
+  #perception .acceptance{font-size:13px}
+  #perception .authorship{font-size:12.5px}
 }
 @media(max-width:840px){
   #perception{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
@@ -87,7 +94,7 @@
       <div class="paper-meta"><span class="acceptance">ICLR 2027 已录用</span> <strong class="authorship">共同第一作者</strong></div>
       <h3 lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="查看论文 PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
     </div>
-    <p><span class="summary">我们提出的 STEADY 无需重新训练模型，就能在有噪声或缺帧的四维点云视频中识别动作并判断其起止时间。</span> <span class="contribution">我负责 STEADY 的方法开发和实验工作。</span></p>
+    <p><span class="summary">我们构建了三套四维点云评测集，模拟噪声、遮挡等八类真实场景干扰。我们提出的 STEADY 提高了动作识别准确率，并大幅改善了动作分割效果。</span> <span class="contribution">我负责 STEADY 的方法开发和实验工作。</span></p>
   </article>
 </section>
 <section class="entry" id="finance">
