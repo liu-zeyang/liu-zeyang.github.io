@@ -154,6 +154,11 @@
 #nandi-internship .news-photo{transform:translateY(-50%) rotate(-2deg)}
 .news-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:3px}
 #nandi-internship .news-photo img{object-position:50% 31%}
+/* Keep the research photo beside the internship in the shared May group. */
+@media(min-width:621px){
+  #news .timeline>.with-photo:has(#nandi-internship){padding-inline-end:0}
+  #news #nandi-internship{position:relative;min-height:var(--photo-height);padding-inline-end:calc(var(--photo-width) + 27px)}
+}
 .news-photo .zoom-in{position:absolute;width:23px;height:23px;right:8px;bottom:8px;padding:4px;color:white;background:#101829bd;border-radius:50%;pointer-events:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   #news dd .news-photo:hover{transform:translateY(-50%) rotate(0) scale(1.05)}
