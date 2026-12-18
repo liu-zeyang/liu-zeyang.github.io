@@ -1,8 +1,10 @@
 (() => {
   'use strict';
-  const links = [...document.querySelectorAll('.life-photo')];
+  const preview = document.querySelector('#sports .news-photo');
+  const slides = document.querySelector('#life-slides');
   const viewer = document.createElement('dialog');
-  if (!links.length || !viewer.showModal) return;
+  if (!preview || !slides || !viewer.showModal) return;
+  const photos = JSON.parse(slides.textContent);
   const zh = document.documentElement.lang.startsWith('zh');
   const image = document.createElement('img');
   const controls = document.createElement('div');
@@ -19,13 +21,12 @@
   }
 
   function show(next) {
-    index = (next + links.length) % links.length;
-    const link = links[index];
-    const name = link.querySelector('span').textContent;
-    image.alt = link.querySelector('img').alt;
-    image.src = link.href;
-    original.href = link.href;
-    original.textContent = (index + 1) + ' / ' + links.length + '  ·  ' + name + ' ↗';
+    index = (next + photos.length) % photos.length;
+    const photo = photos[index];
+    image.alt = photo.alt;
+    image.src = photo.src;
+    original.href = photo.src;
+    original.textContent = (index + 1) + ' / ' + photos.length + '  ·  ' + photo.name + ' ↗';
     original.title = zh ? '查看原图' : 'Open full-size photo';
     original.setAttribute('aria-label', original.textContent + ' ' + original.title);
   }
@@ -43,14 +44,12 @@
   viewer.append(close, image, controls);
   document.body.append(viewer);
 
-  links.forEach((link, i) => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', e => {
-      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      show(i);
-      viewer.showModal();
-    });
+  preview.setAttribute('aria-haspopup', 'dialog');
+  preview.addEventListener('click', e => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    show(0);
+    viewer.showModal();
   });
   viewer.addEventListener('click', e => {
     if (e.target === viewer) viewer.close();
