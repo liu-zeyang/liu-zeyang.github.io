@@ -1,0 +1,86 @@
+/* Let the upright photographs keep their proportions above the panoramic one. */
+.life-layout{
+  display:grid;
+  grid-template-areas:"title photos" "notes photos";
+  grid-template-columns:minmax(0,1fr) 47%;
+  grid-template-rows:auto 1fr;
+  column-gap:6%
+}
+.life-layout h1{grid-area:title}
+.life-notes{grid-area:notes;display:grid;margin-top:22px}
+#fun .life-notes .entry{margin:0}
+.life-photos{
+  grid-area:photos;display:grid;align-self:start;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
+.life-photo{
+  display:block;position:relative;overflow:hidden;
+  color:#fff;background:var(--line);border-radius:8px;cursor:zoom-in
+}
+.life-photo:last-child{grid-column:1/-1}
+.life-photo img{display:block;width:100%;height:auto}
+.life-photo:not(:last-child) img{aspect-ratio:3/4;object-fit:cover}
+.life-photo::after{
+  content:"";position:absolute;inset:auto 0 0;height:78px;
+  background:linear-gradient(transparent,rgba(7,11,17,.78));pointer-events:none
+}
+.life-photo span,.life-photo svg{
+  position:absolute;bottom:14px;z-index:1;
+  filter:drop-shadow(0 1px 3px #0007)
+}
+.life-photo span{left:16px;font-size:15px;line-height:20px;font-weight:400}
+.life-photo svg{right:14px;bottom:16px}
+.life-photo:hover{text-decoration:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .life-photo img{transition:transform .3s ease}
+  .life-photo:hover img{transform:scale(1.035)}
+}
+@media(min-width:761px) and (max-width:995px){
+  .life-layout{column-gap:4%;grid-template-columns:minmax(0,1fr) 48%}
+  .life-layout h1{font-size:clamp(30px,3.95vw,35px)}
+  .life-photos{align-self:center;gap:9px}
+  .life-notes{margin-top:12px}
+  #fun .life-notes .entry{padding-block:18px;gap:16px}
+  #fun .life-notes .entry svg{width:40px;height:40px}
+}
+@media(max-width:760px){
+  .life-layout{display:block;max-width:550px;margin:auto}
+  .life-layout h1{font-size:clamp(26px,7.7vw,34px)}
+  .life-photos{margin-top:22px;gap:10px}
+  .life-notes{margin-top:7px}
+  #fun .life-notes .entry:last-child{padding-bottom:0}
+}
+@media(max-width:480px),(min-width:761px) and (max-width:910px){
+  .life-photos{gap:8px}
+  .life-photo{border-radius:6px}
+  .life-photo::after{height:54px}
+  .life-photo span{left:10px;bottom:9px;font-size:13px;line-height:17px}
+  .life-photo svg{right:10px;bottom:11px;width:13px;height:13px}
+}
+@media(max-width:337px){.life-photo span{font-size:12px}}
+
+/* The whole image is visible when the viewer is open, with controls off the photo. */
+html:has(#life-viewer[open]){overflow:hidden}
+#life-viewer{
+  position:fixed;inset:0;margin:auto;border:0;padding:14px;
+  height:100%;width:100%;max-height:none;max-width:none;
+  background:transparent;color:#fff;box-shadow:none
+}
+#life-viewer::backdrop{background:rgba(5,7,11,.94)}
+#life-viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) 52px;gap:8px;justify-items:center;align-items:center}
+#life-viewer img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+#life-viewer .life-controls{
+  display:grid;align-items:center;justify-items:center;gap:10px;
+  grid-template-columns:44px 1fr 44px;width:min(100%,460px);font-size:15px;line-height:1.35
+}
+#life-viewer button{width:44px;height:44px;border-radius:50%;background:#ffffff17;color:white}
+#life-viewer button:hover{background:#ffffff32}
+#life-viewer button:first-child{justify-self:end}
+#life-viewer a{color:#fff;text-align:center}
+#life-viewer a:focus-visible,#life-viewer button:focus-visible{outline-color:#fff;outline-offset:2px}
+@media(max-width:480px),(max-height:530px){
+  #life-viewer{padding:6px}
+  #life-viewer[open]{gap:4px;grid-template-rows:44px minmax(0,1fr) 48px}
+  #life-viewer .life-controls{font-size:13px}
+}
+@media print{.life-photo svg,.life-photo::after{display:none}}
