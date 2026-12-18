@@ -25,28 +25,38 @@
 <style>
 #research .entry+.entry{margin-top:36px}
 #perception{
-  --gutter:clamp(22px,3vw,38px);
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  display:grid;grid-template-columns:max(330px,35%) minmax(0,1fr);
   align-items:stretch;margin-top:20px;color:var(--ink)
 }
-#perception .paper-heading{padding-inline-end:var(--gutter)}
+#perception .paper-heading{padding-inline-end:18px}
+#perception .paper-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px clamp(18px,3vw,38px)}
+#perception .authorship{font-size:16px;line-height:1.3;color:var(--heading);white-space:nowrap}
 #perception .acceptance{font-size:14px;line-height:1.5;font-weight:700;letter-spacing:.025em;color:#8c1d18}
 [data-theme=dark] #perception .acceptance{color:#ff9d94}
-#perception h3{margin:8px 0 0;font-size:clamp(19px,1.8vw,21px);line-height:1.35;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+#perception h3{margin:8px 0 0;font-size:clamp(17px,1.7vw,19.5px);line-height:1.35;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
 #perception .paper-pdf{font-weight:700;color:var(--heading);text-decoration-thickness:1px}
 #perception .paper-pdf span{white-space:nowrap}
 #perception .paper-pdf svg{margin-left:.28em;width:.65em;height:.65em;color:var(--muted);vertical-align:.18em}
 #perception .paper-pdf:is(:focus-visible,:hover),#perception .paper-pdf:is(:focus-visible,:hover) svg{color:var(--accent)}
 #perception p{
-  border-inline-start:1px solid var(--key);padding-inline-start:var(--gutter);
-  font-size:clamp(16px,1.32vw,17px);line-height:1.6;text-wrap:pretty
+  border-inline-start:1px solid var(--key);padding-inline-start:clamp(20px,2.5vw,32px);
+  font-size:clamp(16px,1.32vw,17px);line-height:1.5;text-wrap:pretty
 }
-#perception p strong{display:block;color:var(--heading);line-height:1.3;margin-bottom:8px}
-#perception p:lang(zh-CN){line-height:1.75}
+#perception .summary{display:block;text-wrap:balance}
+#perception .contribution{display:block;margin-top:6px;font-weight:400;color:var(--heading)}
+#perception p:lang(zh-CN){line-height:1.6}
 #research #finance p{text-wrap:pretty}
-@media(max-width:740px){
+@media(max-width:895px){
+  #perception{grid-template-columns:35% minmax(0,1fr)}
+  #perception .paper-meta{column-gap:14px}
+  #perception .authorship,#perception .acceptance{font-size:13px}
+}
+@media(max-width:840px){
   #perception{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
   #perception .paper-heading{padding-inline-end:0}
+  #perception .paper-meta{justify-content:space-between;gap:3px 8px}
+  #perception h3{font-size:19px}
+  #perception .summary{text-wrap:pretty}
   #perception p{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--key);padding-top:16px}
   #research .entry+.entry{margin-top:28px}
 }
@@ -74,10 +84,10 @@
   <h2>具身智能与机器人学</h2>
   <article id="perception">
     <div class="paper-heading">
-      <div class="acceptance">ICLR 2027 已录用</div>
+      <div class="paper-meta"><span class="acceptance">ICLR 2027 已录用</span> <strong class="authorship">共同第一作者</strong></div>
       <h3 lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="查看论文 PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
     </div>
-    <p><strong>共同第一作者</strong> 我负责 STEADY 方法的完整开发及实验工作。</p>
+    <p><span class="summary">我们提出的 STEADY 无需重新训练模型，就能在有噪声或缺帧的四维点云视频中识别动作并判断其起止时间。</span> <span class="contribution">我负责 STEADY 方法的完整开发及实验工作。</span></p>
   </article>
 </section>
 <section class="entry" id="finance">
