@@ -1,12 +1,32 @@
 /* Home page only. The image stays between the header and the news divider. */
 #about.container{width:100%;padding-top:0}
 .intro{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
-/* The small-screen cover uses the original photo above the text. */
-.intro .ridge{display:none}
-.intro::before{
-  content:"";position:absolute;z-index:-1;
-  background:url("lake-at-night.webp") center/cover no-repeat;
+/* Mirror the figure in the original 1758 × 570 frame. Keep the lake,
+   bridge, text and all existing gradients facing their original direction. */
+.intro .ridge{position:absolute;z-index:-2;pointer-events:none}
+.intro .lake-figure{position:absolute;inset:0;z-index:1}
+@supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
+ .intro .lake-figure::before,.intro .lake-figure::after,.intro .lake-figure>span{
+   content:"";position:absolute;inset:0;
+   background:url("lake-at-night.webp") 41.667% center/100% 100% no-repeat;
+   -webkit-mask:var(--outline) center/100% 100% no-repeat;
+   mask:var(--outline) center/100% 100% no-repeat;
+ }
+ /* Continue the surrounding water into the gap where the shoulder was. */
+ .intro .lake-figure::before{
+   background-size:82% 100%;
+   --outline:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1758 570%22%3E%3Cfilter id=%22f%22%3E%3CfeGaussianBlur stdDeviation=%223%22/%3E%3C/filter%3E%3Cpath filter=%22url(%23f)%22 d=%22M646 315 L636 249 L609 192 Q620 157 656 116 L677 100 L775 98 L851 148 L856 222 L830 250 L818 291 L797 350 L786 372 L656 374 Z%22/%3E%3C/svg%3E");
+ }
+ .intro .lake-figure>span{
+   transform:translateX(5.12%);
+   --outline:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1758 570%22%3E%3Cfilter id=%22f%22%3E%3CfeGaussianBlur stdDeviation=%229%22/%3E%3C/filter%3E%3Cpath filter=%22url(%23f)%22 d=%22M346 595 L355 453 Q390 404 445 394 Q465 351 523 354 Q544 346 565 327 L637 344 L554 469 L506 595 Z%22/%3E%3C/svg%3E");
+ }
+ .intro .lake-figure::after{
+   transform:scaleX(-1);transform-origin:41.667% center;
+   --outline:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1758 570%22%3E%3Cfilter id=%22f%22%3E%3CfeGaussianBlur stdDeviation=%220.9%22/%3E%3C/filter%3E%3Cpath filter=%22url(%23f)%22 d=%22M484 585 L490 523 Q500 431 510 426 L526 417 Q552 388 592 378 L594 373 L615 374 L638 370 L651 351 L675 344 L675 339 Q667 320 667 296 C648 285 644 256 646 243 L644 223 Q634 226 628 217 L628 209 L622 205 L627 202 C618 196 619 182 633 170 L642 149 L649 136 L659 132 Q664 100 695 109 L719 103 L732 110 Q754 92 775 111 L789 127 Q807 129 814 156 L825 155 L843 146 L841 158 L829 165 L840 177 L826 178 L831 190 L844 204 L839 204 L846 219 L839 217 L838 231 L833 227 L830 236 L824 230 L819 238 C824 250 814 283 800 286 Q801 325 775 345 L789 368 L810 385 L846 394 Q857 398 865 414 L906 444 Q913 450 916 585 Z%22/%3E%3C/svg%3E");
+ }
 }
+.intro::before{content:"";position:absolute;z-index:-1}
 @media screen and (min-width:720.01px){
  .intro{
    --face:min(80vw,59vw + 260px,50vw + 456px);
@@ -14,7 +34,6 @@
  }
  /* Anchor the person at the same point in the original 1758 × 570 frame. */
  .intro .ridge{
-   display:block;position:absolute;z-index:-2;pointer-events:none;
    left:var(--face);top:50%;transform:translate(-41.667%,-50%);
    aspect-ratio:1758/570;height:max(100%,clamp(362px,29vw,450px));
  }
@@ -106,13 +125,17 @@
 }
 @media(max-width:720px){
   .intro{--picture:clamp(187px,48vw,274px)}
-  .intro::before{
-    inset:0 0 auto;height:var(--picture);background-size:max(150vw,580px) auto;
-    background-position:calc(41.667% + 15vw) center;
+  .intro .ridge{
+    inset:0 0 auto;height:var(--picture);overflow:hidden;
     --edges:linear-gradient(180deg,
       transparent 0%,#0002 2%,#0008 4.6%,#000e 7%,#000 9%,
       #000 42%,#000e 56%,#0008 74%,#0002 91%,transparent 100%);
     -webkit-mask-image:var(--edges);mask-image:var(--edges);
+  }
+  .intro .lake-figure{
+    inset:50% auto auto calc(41.667% + 15vw);transform:translate(-41.667%,-50%);
+    width:max(150vw,580px);aspect-ratio:1758/570;
+    background:url("lake-at-night.webp") center/100% 100% no-repeat;
   }
   .intro .container{padding-block:calc(var(--picture) - 4px) 15px;min-height:0}
   .intro .bio{width:100%}
@@ -133,7 +156,7 @@
 }
 @media print{
   .intro{background:none}
-  .intro::before,.intro::after{display:none}
+  .intro::before,.intro::after,.intro .ridge{display:none}
   .intro .container{padding-block:0 10px;min-height:0}
   .intro .bio{width:100%;color:#000;text-shadow:none}
   #about .intro h1,#about .intro .subtitle,#about .intro a{color:black}
