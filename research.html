@@ -23,31 +23,33 @@
 <script>try{if(localStorage.getItem('zl-theme-v2')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="site.css?v=4">
 <style>
-#research .entry+.entry{border-top:1px solid var(--line);padding-top:24px}
-#robotics h2{width:fit-content;max-width:100%;background:#1268a3;color:#fff;padding:.17em .44em;line-height:1.3;border-radius:5px;font-weight:400}
+#research .entry+.entry{margin-top:36px}
 #perception{
-  display:grid;grid-template-columns:minmax(235px,26%) minmax(0,1fr);gap:4%;
-  align-items:start;padding:24px 18px;background:#fff;color:#3c3c3c;
-  font-size:16px;font-weight:400;line-height:1.55
+  --gutter:clamp(22px,3vw,38px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;margin-top:20px;color:var(--ink)
 }
-[data-theme=dark] #perception{background:#f8fafc;border-radius:5px}
-#perception .acceptance{font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.025em;color:#8c1d18}
-#perception h3{margin:10px 0 0;font-size:clamp(19px,1.8vw,21px);line-height:1.3;letter-spacing:-.018em;font-weight:700;text-wrap:pretty}
-#perception .paper-pdf{font-weight:700;color:#1c1c1d;outline-color:#8c1d18;text-decoration-thickness:1px}
+#perception .paper-heading{padding-inline-end:var(--gutter)}
+#perception .acceptance{font-size:14px;line-height:1.5;font-weight:700;letter-spacing:.025em;color:#8c1d18}
+[data-theme=dark] #perception .acceptance{color:#ff9d94}
+#perception h3{margin:8px 0 0;font-size:clamp(19px,1.8vw,21px);line-height:1.35;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+#perception .paper-pdf{font-weight:700;color:var(--heading);text-decoration-thickness:1px}
 #perception .paper-pdf span{white-space:nowrap}
-#perception .paper-pdf svg{margin-left:.28em;width:.65em;height:.65em;color:#646464;vertical-align:.18em}
-#perception .paper-pdf:is(:focus-visible,:hover),#perception .paper-pdf:is(:focus-visible,:hover) svg{color:#8c1d18}
-#perception p{padding-top:1px;font-size:clamp(16px,1.32vw,17px);line-height:1.55;text-wrap:balance}
-#perception p strong{display:block;color:#292929;line-height:1.4;margin-bottom:7px}
+#perception .paper-pdf svg{margin-left:.28em;width:.65em;height:.65em;color:var(--muted);vertical-align:.18em}
+#perception .paper-pdf:is(:focus-visible,:hover),#perception .paper-pdf:is(:focus-visible,:hover) svg{color:var(--accent)}
+#perception p{
+  border-inline-start:1px solid var(--key);padding-inline-start:var(--gutter);
+  font-size:clamp(16px,1.32vw,17px);line-height:1.6;text-wrap:pretty
+}
+#perception p strong{display:block;color:var(--heading);line-height:1.3;margin-bottom:8px}
 #perception p:lang(zh-CN){line-height:1.75}
 #research #finance p{text-wrap:pretty}
 @media(max-width:740px){
-  #perception{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 16px}
-  #perception h3{margin-top:7px;text-wrap:balance}
-  #perception p{padding:0;text-wrap:pretty}
-  #robotics h2{font-size:clamp(18px,5.75vw,23px)}
+  #perception{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+  #perception .paper-heading{padding-inline-end:0}
+  #perception p{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--key);padding-top:16px}
+  #research .entry+.entry{margin-top:28px}
 }
-:root[data-theme=light] #perception{padding-inline:0}
 </style>
 <script>if(location.hash==="#travel")location.replace("experience.html#travel-role")</script>
 <noscript><style>.tools button{display:none}#navigation{display:flex;flex-wrap:wrap}.navbar{flex-wrap:wrap;height:auto;min-height:52px}.filter{display:none}nav{position:static}</style></noscript>
