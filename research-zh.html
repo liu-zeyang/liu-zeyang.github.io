@@ -85,7 +85,14 @@
 #research #perception .authorship{
   color:#185491;background:#e8f1fd;border-radius:4px;padding:1px 8px;font-weight:500
 }
-#perception .status{font-weight:400;color:var(--muted);font-size:13.5px}
+#perception .paper-labels{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+#perception .ccf-rank,#perception .status{
+  padding:0 7px;border:1px solid transparent;border-radius:4px;font-size:13.5px;line-height:1.5
+}
+#perception .ccf-rank{color:#185491;background:#e8f1fd;font-weight:700}
+#perception .status{color:#146333;border-color:#3b995e;background:#effbf3;font-weight:500}
+[data-theme=dark] #perception .ccf-rank{color:#bbdeff;background:#203e5b}
+[data-theme=dark] #perception .status{color:#8fe3ac;border-color:#4ba76d;background:#153323}
 #perception .contribution{
   color:#46546a;margin-top:10px;line-height:1.55;font-weight:400;text-wrap:pretty
 }
@@ -157,10 +164,13 @@
         <div class="paper-meta">
           <span class="venue">ICLR 2027</span>
           <strong class="authorship">共同第一作者</strong>
-          <span class="status">已录用</span>
+          <span class="paper-labels">
+            <span class="ccf-rank">CCF-A</span>
+            <span class="status">已录用</span>
+          </span>
         </div>
         <h3 id="perception-title" lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="查看论文 PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
-        <p class="contribution">我们测试了噪声、丢帧等常规评测容易忽略的八类干扰对四维点云模型的影响。我们开发的 STEADY 将深度特征、空间缓存与隐半马尔可夫模型相结合，无需重新训练，就能提升模型在干扰下的动作识别与时序分割能力。</p>
+        <p class="contribution">我们发现，现有四维点云评测往往忽略真实场景中的传感器噪声、丢帧等干扰。我们研究了这些干扰对点云理解的影响，并结合深度学习、空间缓存和隐半马尔可夫模型开发了 STEADY，提升了现有模型在干扰下的动作识别与时序分割能力。</p>
         <div class="keywords" role="group" aria-label="关键词"><span>时序分割</span><span>HSMM</span><span>Cache</span></div>
       </div>
       <a class="overview" href="steady-overview.png" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看论文图 1 大图" title="在新标签页查看论文图 1 大图">
