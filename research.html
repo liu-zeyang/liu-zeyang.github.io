@@ -71,8 +71,23 @@
 #research .keywords span+span::before{content:"";display:inline-block;vertical-align:.21em;
   margin-right:10px;width:3px;height:3px;border-radius:50%;background:currentColor}
 #perception .framework{
-  display:block;margin:15px 0 0;color:var(--muted);cursor:zoom-in;
+  display:block;margin:0 var(--inset) 15px;color:var(--muted);cursor:zoom-in;
   text-decoration:none;border-radius:4px
+}
+@media(min-width:761px){
+  #perception{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"field field" "title figure" "body figure";
+    grid-template-rows:auto auto 1fr
+  }
+  #perception .field{grid-area:field}
+  #perception .paper-heading{grid-area:title}
+  #perception .paper-body{grid-area:body}
+  #perception .framework{
+    grid-area:figure;align-self:center;min-width:0;
+    margin:var(--inset) var(--inset) var(--inset) 0
+  }
 }
 #perception .framework img{
   display:block;box-sizing:border-box;background:#fff;padding:6px;
@@ -150,11 +165,11 @@
     <div class="paper-body">
       <p>We found that 4D point cloud models struggle with sensor noise and dropped frames, two real-world disruptions that standard benchmarks often overlook. We developed STEADY, which combines deep learning, a spatial cache, and a hidden semi-Markov model (HSMM) to improve action recognition and temporal segmentation under these conditions.</p>
       <div class="keywords" role="group" aria-label="Keywords"><span>Temporal segmentation</span><span>HSMM</span><span>Cache</span></div>
-      <a class="framework" href="steady-framework.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size STEADY framework in a new tab" title="View the full-size STEADY framework in a new tab">
-        <img src="steady-framework.png" width="2000" height="760" decoding="async" alt="STEADY uses a hierarchical spatial cache and a temporal consistency gate to refine frame predictions, then decodes action sequences with a hidden semi-Markov model.">
-        <span class="framework-caption">Figure 2 · STEADY framework<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 13 13 3 M4 3h9v9"/></svg></span>
-      </a>
     </div>
+    <a class="framework" href="steady-framework.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size STEADY framework in a new tab" title="View the full-size STEADY framework in a new tab">
+      <img src="steady-framework.png" width="2000" height="760" decoding="async" alt="STEADY uses a hierarchical spatial cache and a temporal consistency gate to refine frame predictions, then decodes action sequences with a hidden semi-Markov model.">
+      <span class="framework-caption">Figure 2 · STEADY framework<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 13 13 3 M4 3h9v9"/></svg></span>
+    </a>
   </article>
   <article id="markets" aria-labelledby="markets-title">
     <h2 class="field" id="finance">Quantitative Finance</h2>

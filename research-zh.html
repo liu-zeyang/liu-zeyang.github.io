@@ -71,8 +71,23 @@
 #research .keywords span+span::before{content:"";display:inline-block;vertical-align:.21em;
   margin-right:10px;width:3px;height:3px;border-radius:50%;background:currentColor}
 #perception .framework{
-  display:block;margin:15px 0 0;color:var(--muted);cursor:zoom-in;
+  display:block;margin:0 var(--inset) 15px;color:var(--muted);cursor:zoom-in;
   text-decoration:none;border-radius:4px
+}
+@media(min-width:761px){
+  #perception{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"field field" "title figure" "body figure";
+    grid-template-rows:auto auto 1fr
+  }
+  #perception .field{grid-area:field}
+  #perception .paper-heading{grid-area:title}
+  #perception .paper-body{grid-area:body}
+  #perception .framework{
+    grid-area:figure;align-self:center;min-width:0;
+    margin:var(--inset) var(--inset) var(--inset) 0
+  }
 }
 #perception .framework img{
   display:block;box-sizing:border-box;background:#fff;padding:6px;
@@ -150,11 +165,11 @@
     <div class="paper-body">
       <p>我们发现，传感器噪声、丢帧等真实场景中的干扰会降低四维点云模型的性能，而常用的评测往往忽略了这些干扰。为此，我们结合深度学习、空间缓存和隐半马尔可夫模型（HSMM）开发了 STEADY，提升了现有模型在干扰下的动作识别与时序分割能力。</p>
       <div class="keywords" role="group" aria-label="关键词"><span>时序分割</span><span>HSMM</span><span>Cache</span></div>
-      <a class="framework" href="steady-framework.png" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 STEADY 方法框架大图" title="在新标签页查看 STEADY 方法框架大图">
-        <img src="steady-framework.png" width="2000" height="760" decoding="async" alt="STEADY 通过分层空间缓存和时序一致性门控校正逐帧预测，再用隐半马尔可夫模型解码动作序列。">
-        <span class="framework-caption">图 2 · STEADY 方法框架<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 13 13 3 M4 3h9v9"/></svg></span>
-      </a>
     </div>
+    <a class="framework" href="steady-framework.png" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 STEADY 方法框架大图" title="在新标签页查看 STEADY 方法框架大图">
+      <img src="steady-framework.png" width="2000" height="760" decoding="async" alt="STEADY 通过分层空间缓存和时序一致性门控校正逐帧预测，再用隐半马尔可夫模型解码动作序列。">
+      <span class="framework-caption">图 2 · STEADY 方法框架<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 13 13 3 M4 3h9v9"/></svg></span>
+    </a>
   </article>
   <article id="markets" aria-labelledby="markets-title">
     <h2 class="field" id="finance">量化金融</h2>
