@@ -70,39 +70,33 @@
 #research .keywords span{white-space:nowrap}
 #research .keywords span+span::before{content:"";display:inline-block;vertical-align:.21em;
   margin-right:10px;width:3px;height:3px;border-radius:50%;background:currentColor}
-#perception .framework{
-  display:block;margin:0 var(--inset) 15px;color:var(--muted);cursor:zoom-in;
-  text-decoration:none;border-radius:4px
+#perception .publication{
+  display:grid;grid-template-columns:minmax(0,26fr) minmax(0,74fr);
+  align-items:center;gap:clamp(20px,2.25vw,30px);padding:var(--inset)
 }
-@media(min-width:761px){
-  #perception{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"field field" "title figure" "body figure";
-    grid-template-rows:auto auto 1fr
-  }
-  #perception .field{grid-area:field}
-  #perception .paper-heading{grid-area:title}
-  #perception .paper-body{grid-area:body}
-  #perception .framework{
-    grid-area:figure;align-self:center;min-width:0;
-    margin:var(--inset) var(--inset) var(--inset) 0
-  }
+#perception .overview{
+  display:block;min-width:0;grid-row:1;grid-column:1;
+  padding:5px;background:#fff;border-radius:5px;cursor:zoom-in
 }
-#perception .framework img{
-  display:block;box-sizing:border-box;background:#fff;padding:6px;
-  width:100%;height:auto;border:1px solid var(--line);border-radius:4px
+#perception .overview img{display:block;width:100%;height:auto}
+#perception .overview:is(:hover,:focus-visible){outline:2px solid #4999db;outline-offset:3px}
+#research #perception .paper-meta{justify-content:flex-start;align-items:center;gap:5px 10px}
+#perception .venue{color:#0865ba;font-size:15px}
+#research #perception .authorship{
+  color:#185491;background:#e8f1fd;border-radius:4px;padding:1px 8px;font-weight:500
 }
-#perception .framework-caption{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  margin-top:6px;font-size:13.5px;line-height:1.4;font-weight:400
+#perception .status{font-weight:400;color:var(--muted);font-size:13.5px}
+#perception .contribution{
+  color:#46546a;margin-top:10px;line-height:1.55;font-weight:400;text-wrap:pretty
 }
-#perception .framework-caption svg{width:13px;height:13px;flex:none}
-#perception .framework:is(:hover,:focus-visible) .framework-caption{
-  color:#135a86;text-decoration:underline;text-underline-offset:3px
+#perception .contribution:lang(zh-CN){line-height:1.7}
+[data-theme=dark] #perception .venue{color:#82c4ff}
+[data-theme=dark] #research #perception .authorship{color:#bbdeff;background:#203e5b}
+[data-theme=dark] #perception .contribution{color:#c4cdd8}
+@media(max-width:760px){
+  #perception .publication{grid-template-columns:minmax(0,1fr);gap:16px}
+  #perception .overview{grid-row:auto;justify-self:center;width:min(100%,460px)}
 }
-[data-theme=dark] #perception .framework:is(:hover,:focus-visible) .framework-caption{color:#93cbea}
-#perception .framework:is(:hover,:focus-visible) img{border-color:currentColor}
 #research details{margin-top:8px}
 #research summary{
   display:inline-flex;align-items:baseline;gap:9px;margin:0;padding:4px 0;max-width:100%;border:none;
@@ -158,18 +152,21 @@
 <div class="project-grid">
   <article id="perception" aria-labelledby="perception-title">
     <h2 class="field" id="robotics">Embodied AI and Robotics</h2>
-    <div class="paper-heading">
-      <div class="paper-meta"><span class="acceptance">Accepted by ICLR 2027</span> <strong class="authorship">Co-first author</strong></div>
-      <h3 id="perception-title" lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="View paper PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
+    <div class="publication">
+      <div class="paper-copy">
+        <div class="paper-meta">
+          <span class="venue">ICLR 2027</span>
+          <strong class="authorship">Co-first author</strong>
+          <span class="status">Accepted</span>
+        </div>
+        <h3 id="perception-title" lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="View paper PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
+        <p class="contribution">We tested 4D point cloud models under eight disruptions that standard benchmarks often overlook, including noise and dropped frames. We developed STEADY, which combines deep features, a spatial cache, and a hidden semi-Markov model to improve action recognition and temporal segmentation without retraining.</p>
+        <div class="keywords" role="group" aria-label="Keywords"><span>Temporal segmentation</span><span>HSMM</span><span>Cache</span></div>
+      </div>
+      <a class="overview" href="steady-overview.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 at full resolution in a new tab" title="Open Figure 1 at full resolution in a new tab">
+        <img src="steady-overview.png" width="1600" height="908" decoding="async" alt="Figure 1 shows five spatial and three temporal disruptions and how STEADY improves action recognition and segmentation at test time.">
+      </a>
     </div>
-    <div class="paper-body">
-      <p>We found that 4D point cloud models struggle with sensor noise and dropped frames, two real-world disruptions that standard benchmarks often overlook. We developed STEADY, which combines deep learning, a spatial cache, and a hidden semi-Markov model (HSMM) to improve action recognition and temporal segmentation under these conditions.</p>
-      <div class="keywords" role="group" aria-label="Keywords"><span>Temporal segmentation</span><span>HSMM</span><span>Cache</span></div>
-    </div>
-    <a class="framework" href="steady-framework.png" target="_blank" rel="noopener noreferrer" aria-label="View the full-size STEADY framework in a new tab" title="View the full-size STEADY framework in a new tab">
-      <img src="steady-framework.png" width="2000" height="760" decoding="async" alt="STEADY uses a hierarchical spatial cache and a temporal consistency gate to refine frame predictions, then decodes action sequences with a hidden semi-Markov model.">
-      <span class="framework-caption">Figure 2 · STEADY framework<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 13 13 3 M4 3h9v9"/></svg></span>
-    </a>
   </article>
   <article id="markets" aria-labelledby="markets-title">
     <h2 class="field" id="finance">Quantitative Finance</h2>

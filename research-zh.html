@@ -70,39 +70,33 @@
 #research .keywords span{white-space:nowrap}
 #research .keywords span+span::before{content:"";display:inline-block;vertical-align:.21em;
   margin-right:10px;width:3px;height:3px;border-radius:50%;background:currentColor}
-#perception .framework{
-  display:block;margin:0 var(--inset) 15px;color:var(--muted);cursor:zoom-in;
-  text-decoration:none;border-radius:4px
+#perception .publication{
+  display:grid;grid-template-columns:minmax(0,26fr) minmax(0,74fr);
+  align-items:center;gap:clamp(20px,2.25vw,30px);padding:var(--inset)
 }
-@media(min-width:761px){
-  #perception{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"field field" "title figure" "body figure";
-    grid-template-rows:auto auto 1fr
-  }
-  #perception .field{grid-area:field}
-  #perception .paper-heading{grid-area:title}
-  #perception .paper-body{grid-area:body}
-  #perception .framework{
-    grid-area:figure;align-self:center;min-width:0;
-    margin:var(--inset) var(--inset) var(--inset) 0
-  }
+#perception .overview{
+  display:block;min-width:0;grid-row:1;grid-column:1;
+  padding:5px;background:#fff;border-radius:5px;cursor:zoom-in
 }
-#perception .framework img{
-  display:block;box-sizing:border-box;background:#fff;padding:6px;
-  width:100%;height:auto;border:1px solid var(--line);border-radius:4px
+#perception .overview img{display:block;width:100%;height:auto}
+#perception .overview:is(:hover,:focus-visible){outline:2px solid #4999db;outline-offset:3px}
+#research #perception .paper-meta{justify-content:flex-start;align-items:center;gap:5px 10px}
+#perception .venue{color:#0865ba;font-size:15px}
+#research #perception .authorship{
+  color:#185491;background:#e8f1fd;border-radius:4px;padding:1px 8px;font-weight:500
 }
-#perception .framework-caption{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  margin-top:6px;font-size:13.5px;line-height:1.4;font-weight:400
+#perception .status{font-weight:400;color:var(--muted);font-size:13.5px}
+#perception .contribution{
+  color:#46546a;margin-top:10px;line-height:1.55;font-weight:400;text-wrap:pretty
 }
-#perception .framework-caption svg{width:13px;height:13px;flex:none}
-#perception .framework:is(:hover,:focus-visible) .framework-caption{
-  color:#135a86;text-decoration:underline;text-underline-offset:3px
+#perception .contribution:lang(zh-CN){line-height:1.7}
+[data-theme=dark] #perception .venue{color:#82c4ff}
+[data-theme=dark] #research #perception .authorship{color:#bbdeff;background:#203e5b}
+[data-theme=dark] #perception .contribution{color:#c4cdd8}
+@media(max-width:760px){
+  #perception .publication{grid-template-columns:minmax(0,1fr);gap:16px}
+  #perception .overview{grid-row:auto;justify-self:center;width:min(100%,460px)}
 }
-[data-theme=dark] #perception .framework:is(:hover,:focus-visible) .framework-caption{color:#93cbea}
-#perception .framework:is(:hover,:focus-visible) img{border-color:currentColor}
 #research details{margin-top:8px}
 #research summary{
   display:inline-flex;align-items:baseline;gap:9px;margin:0;padding:4px 0;max-width:100%;border:none;
@@ -158,18 +152,21 @@
 <div class="project-grid">
   <article id="perception" aria-labelledby="perception-title">
     <h2 class="field" id="robotics">具身智能与机器人学</h2>
-    <div class="paper-heading">
-      <div class="paper-meta"><span class="acceptance">ICLR 2027 已录用</span> <strong class="authorship">共同第一作者</strong></div>
-      <h3 id="perception-title" lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="查看论文 PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
+    <div class="publication">
+      <div class="paper-copy">
+        <div class="paper-meta">
+          <span class="venue">ICLR 2027</span>
+          <strong class="authorship">共同第一作者</strong>
+          <span class="status">已录用</span>
+        </div>
+        <h3 id="perception-title" lang="en"><a class="paper-pdf" href="https://openreview.net/pdf?id=20SZlasmqj" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Robust Spatio-Temporal Adaptation towards 4D Point Cloud Understanding (PDF)" title="查看论文 PDF">Robust Spatio-Temporal Adaptation towards 4D Point Cloud <span>Understanding<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3 M4 3h9v9"/></svg></span></a></h3>
+        <p class="contribution">我们测试了噪声、丢帧等常规评测容易忽略的八类干扰对四维点云模型的影响。我们开发的 STEADY 将深度特征、空间缓存与隐半马尔可夫模型相结合，无需重新训练，就能提升模型在干扰下的动作识别与时序分割能力。</p>
+        <div class="keywords" role="group" aria-label="关键词"><span>时序分割</span><span>HSMM</span><span>Cache</span></div>
+      </div>
+      <a class="overview" href="steady-overview.png" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看论文图 1 大图" title="在新标签页查看论文图 1 大图">
+        <img src="steady-overview.png" width="1600" height="908" decoding="async" alt="论文图 1 展示五类空间干扰、三类时序干扰，以及 STEADY 如何在测试时改进动作识别与分割。">
+      </a>
     </div>
-    <div class="paper-body">
-      <p>我们发现，传感器噪声、丢帧等真实场景中的干扰会降低四维点云模型的性能，而常用的评测往往忽略了这些干扰。为此，我们结合深度学习、空间缓存和隐半马尔可夫模型（HSMM）开发了 STEADY，提升了现有模型在干扰下的动作识别与时序分割能力。</p>
-      <div class="keywords" role="group" aria-label="关键词"><span>时序分割</span><span>HSMM</span><span>Cache</span></div>
-    </div>
-    <a class="framework" href="steady-framework.png" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看 STEADY 方法框架大图" title="在新标签页查看 STEADY 方法框架大图">
-      <img src="steady-framework.png" width="2000" height="760" decoding="async" alt="STEADY 通过分层空间缓存和时序一致性门控校正逐帧预测，再用隐半马尔可夫模型解码动作序列。">
-      <span class="framework-caption">图 2 · STEADY 方法框架<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 13 13 3 M4 3h9v9"/></svg></span>
-    </a>
   </article>
   <article id="markets" aria-labelledby="markets-title">
     <h2 class="field" id="finance">量化金融</h2>
