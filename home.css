@@ -219,7 +219,7 @@
 html.show-photo{overflow:hidden}
 #photo-viewer{box-sizing:border-box;width:fit-content;max-width:94vw;max-height:96vh;max-height:96dvh;margin:auto;overflow:auto;border-radius:9px;background:#151619;color:#fafafa;box-shadow:0 18px 80px #0007}
 #photo-viewer::backdrop{background:rgba(7,10,16,.86)}
-#photo-viewer img{display:block;max-width:94vw;width:auto;height:auto;max-height:calc(94vh - 84px);max-height:calc(94dvh - 84px);object-fit:contain;margin:auto}
+#photo-viewer > img{display:block;max-width:94vw;width:auto;height:auto;max-height:calc(94vh - 84px);max-height:calc(94dvh - 84px);object-fit:contain;margin:auto}
 #photo-viewer div{display:flex;gap:15px;align-items:center;justify-content:space-between;max-width:0;min-width:100%;padding:12px 16px;line-height:1.5;font-size:14px}
 #photo-viewer a{white-space:nowrap;color:#90daed}
 #photo-viewer button{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#10131bd9;color:white;font:300 29px/1 Arial;box-shadow:0 0 0 1px #fff5}
@@ -247,7 +247,17 @@ html.show-photo{overflow:hidden}
 
 /* Keep the four marks independent of the collapsible navigation. */
 html[data-page=about] .navbar .brand{display:none}
-.university-marks{--size:38px;display:flex;align-items:center;gap:16px;flex:none}
+.university-marks{--size:46px;display:flex;align-items:center;gap:12px;min-width:0}
+.university-marks button{width:var(--size);height:var(--size);min-height:44px;min-width:0;cursor:zoom-in;border-radius:5px}
+.university-marks button:focus-visible{outline-offset:2px}
+@supports (width:1cqw){
+  .university-marks button{container-type:inline-size}
+  .university-marks button span{--size:100cqw}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .university-marks button span{transition:transform .16s ease}
+  .university-marks button:hover span{transform:scale(1.08)}
+}
 .university-marks span{width:var(--size);height:var(--size);display:block;overflow:hidden;position:relative}
 .university-marks img{display:block;max-width:none;width:100%;height:auto}
 .university-marks :is(.tongji,.fudan){background:#fff;border-radius:50%;padding:1px}
@@ -257,11 +267,29 @@ html[data-page=about] .navbar .brand{display:none}
 /* Show only the shield at the left of the University of London logo. */
 .university-marks .uol{width:calc(var(--size)*.77)}
 .university-marks .uol img{height:100%;width:auto}
+@media(max-width:640px){
+  .navbar .university-marks{--size:42px;gap:10px}
+}
 @media(max-width:460px){
-  .university-marks{--size:clamp(22px,calc((100vw - 236px)/4),34px);gap:clamp(4px,calc(6vw - 15px),10px)}
+  .navbar .university-marks{--size:clamp(28px,10vw,42px);gap:clamp(3px,calc(8vw - 25px),9px)}
 }
 @media(max-width:365px){
   html[data-page=about] .tools{gap:2px}
   html[data-page=about] .tools button{min-width:29px}
   html[data-page=about] .tools #language{font-size:14px}
 }
+
+/* Enlarge the mark in place without linking to the original artwork. */
+#photo-viewer.emblem-viewer{
+  width:min(400px,92vw);background:var(--paper);color:var(--heading);
+  border:1px solid var(--line);border-radius:14px
+}
+#photo-viewer .university-marks{
+  --size:min(280px,68vw,55vh);--size:min(280px,68vw,55dvh);
+  margin:0;padding:52px 0 22px;justify-content:center;cursor:zoom-out
+}
+#photo-viewer.emblem-viewer div{
+  justify-content:center;padding:0 16px 24px;text-align:center;
+  font-size:17px;font-weight:400;text-wrap:balance
+}
+#photo-viewer.emblem-viewer button:focus-visible{outline-color:var(--accent)}
